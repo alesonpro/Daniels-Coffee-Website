@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniels Coffee House — Where Every Cup Tells a Story</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: #f5ede0; color: #2c1600; overflow-x: hidden; }
+
+    /* ── Shared container ── */
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    @media (min-width: 768px)  { .container { padding: 0 40px; } }
+    @media (min-width: 1280px) { .container { padding: 0 48px; } }
+
+    /* ── Section title with lines ── */
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #3d2000;
+    }
+    .section-tag::before,
+    .section-tag::after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 1px;
+      background: #c8a882;
+      flex-shrink: 0;
+    }
+
+    /* ── Buttons ── */
+    .btn-dark {
+      display: inline-block;
+      background: #2c1600;
+      color: #f5ede0;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      padding: 10px 24px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s cubic-bezier(0.34,1.56,0.64,1);
+      white-space: nowrap;
+    }
+    .btn-dark:hover  { background: #4a2800; transform: translateY(-1px); }
+    .btn-dark:focus-visible { outline: 2px solid #f4b942; outline-offset: 3px; }
+    .btn-dark:active { transform: translateY(0); }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: #2c1600;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      padding: 10px 26px;
+      border: 2px solid #2c1600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .btn-outline:hover  { background: #2c1600; color: #f5ede0; transform: translateY(-1px); }
+    .btn-outline:focus-visible { outline: 2px solid #f4b942; outline-offset: 3px; }
+    .btn-outline:active { transform: translateY(0); }
+
+    /* ── Product card ── */
+    .product-card {
+      background: #fff;
+      border: 1px solid #e8d8c4;
+      border-radius: 4px;
+      overflow: hidden;
+      transition: box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .product-card:hover {
+      box-shadow: 0 8px 32px rgba(61,32,0,0.12);
+      transform: translateY(-3px);
+    }
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .product-card:hover img { transform: scale(1.05); }
+    .card-body { padding: 14px 14px 16px; }
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #2c1600;
+      margin-bottom: 4px;
+    }
+    .card-price {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #7c4a1e;
+      margin-bottom: 12px;
+    }
+
+    /* ── Review card ── */
+    .review-card {
+      background: #fff;
+      border: 1px solid #e8d8c4;
+      border-radius: 4px;
+      padding: 22px;
+      transition: box-shadow 0.25s ease;
+    }
+    .review-card:hover { box-shadow: 0 6px 24px rgba(61,32,0,0.09); }
+    .reviewer-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .reviewer-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .stars { color: #f4b942; font-size: 0.82rem; letter-spacing: 1px; }
+    .review-text { font-size: 0.75rem; color: #7c4a1e; line-height: 1.75; margin-top: 12px; }
+
+    /* ── Icon strip ── */
+    .icon-circle {
+      width: 54px; height: 54px;
+      background: #fff;
+      border: 1px solid #e8d8c4;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 8px;
+      transition: box-shadow 0.2s, transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .icon-circle:hover { box-shadow: 0 4px 16px rgba(61,32,0,0.1); transform: translateY(-2px); }
+
+    /* ── Nav ── */
+    .nav-link-desktop {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: rgba(245,237,224,0.8);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-link-desktop:hover { color: #f4b942; }
+
+    /* ── Mobile Nav Overlay ── */
+    #mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(30,15,7,0.97);
+      z-index: 200;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    #mobile-nav.open { display: flex; }
+    .mobile-nav-link {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: rgba(245,237,224,0.85);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .mobile-nav-link:hover { color: #f4b942; }
+
+    /* ── Icon button ── */
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.15s;
+    }
+    .icon-btn:focus-visible { outline: 2px solid #7c4a1e; outline-offset: 4px; border-radius: 4px; }
+    .icon-btn.active .icon-circle {
+      background: #2c1600;
+      border-color: #2c1600;
+      box-shadow: 0 4px 16px rgba(44,22,0,0.25);
+    }
+    .icon-btn.active .icon-circle svg * { fill: #f5ede0 !important; stroke: #f5ede0 !important; }
+    .icon-btn.active p { color: #2c1600 !important; font-weight: 600; }
+
+    /* ── Card filter states ── */
+    .product-card { transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease, outline 0.2s ease; }
+    .card-dimmed {
+      opacity: 0.28;
+      transform: scale(0.97);
+      pointer-events: none;
+    }
+    .card-featured {
+      outline: 2px solid #7c4a1e;
+      box-shadow: 0 8px 32px rgba(124,74,30,0.18);
+      transform: translateY(-4px);
+    }
+
+    /* ── Dot nav ── */
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #c8a882;
+      cursor: pointer;
+      display: inline-block;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .dot.active { background: #2c1600; transform: scale(1.25); }
+
+    /* ── Reviews slider ── */
+    .slider-wrapper { position: relative; overflow: hidden; }
+    .slider-track {
+      display: flex;
+      transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+      will-change: transform;
+    }
+    .slide {
+      min-width: 100%;
+      padding: 0 4px;
+    }
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #fff;
+      border: 1px solid #e8d8c4;
+      border-radius: 50%;
+      width: 38px; height: 38px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: #7c4a1e;
+      z-index: 10;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow: 0 2px 8px rgba(61,32,0,0.08);
+    }
+    .slider-arrow:hover { background: #2c1600; border-color: #2c1600; color: #f5ede0; transform: translateY(-50%) scale(1.08); }
+    .slider-arrow:focus-visible { outline: 2px solid #f4b942; outline-offset: 3px; }
+    .slider-arrow.prev { left: -18px; }
+    .slider-arrow.next { right: -18px; }
+    @media (max-width: 480px) {
+      .slider-arrow.prev { left: 0; }
+      .slider-arrow.next { right: 0; }
+      .slide { padding: 0 44px; }
+    }
+
+    /* ── Newsletter input ── */
+    .nl-input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 18px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.82rem;
+      color: #2c1600;
+      background: #fff;
+      border: 1px solid #d4b896;
+      border-right: none;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .nl-input:focus { border-color: #7c4a1e; }
+    .nl-input::placeholder { color: #b09070; }
+
+    /* ── Responsive grids ── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 900px) {
+      .product-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 640px) { .reviews-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 900px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .betans-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .betans-grid { grid-template-columns: 1fr 1fr; gap: 56px; }
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px 20px;
+    }
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: 1.8fr 1fr 1fr 1fr 1fr 1.1fr; gap: 24px; }
+    }
+
+    /* ── Hero grid ── */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ── Hamburger ── */
+    .hamburger { background: none; border: none; cursor: pointer; padding: 6px; display: flex; flex-direction: column; gap: 5px; }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: rgba(245,237,224,0.85);
+      border-radius: 2px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ══════════════════════════════════════
+       SCROLL REVEAL
+    ══════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity  0.75s cubic-bezier(0.25,0.46,0.45,0.94) var(--d,0ms),
+        transform 0.75s cubic-bezier(0.25,0.46,0.45,0.94) var(--d,0ms);
+    }
+    .reveal.from-left  { transform: translateX(-38px); }
+    .reveal.from-right { transform: translateX(38px); }
+    .reveal.from-scale { transform: scale(0.93) translateY(12px); }
+    .reveal.visible    { opacity: 1; transform: none !important; }
+
+    /* ══════════════════════════════════════
+       HERO ENTRANCE (CSS keyframe on load)
+    ══════════════════════════════════════ */
+    @keyframes hero-up {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .h-l1 { animation: hero-up 0.75s cubic-bezier(0.25,0.46,0.45,0.94) 0.15s both; }
+    .h-l2 { animation: hero-up 0.75s cubic-bezier(0.25,0.46,0.45,0.94) 0.30s both; }
+    .h-l3 { animation: hero-up 0.75s cubic-bezier(0.25,0.46,0.45,0.94) 0.46s both; }
+    .h-l4 { animation: hero-up 0.75s cubic-bezier(0.25,0.46,0.45,0.94) 0.60s both; }
+    .h-img { animation: hero-up 1s cubic-bezier(0.25,0.46,0.45,0.94) 0.10s both; }
+
+    /* ══════════════════════════════════════
+       SECTION TAG — lines start hidden,
+       draw when .visible is added by observer
+    ══════════════════════════════════════ */
+    .section-tag::before,
+    .section-tag::after { width: 0 !important; opacity: 0; }
+    .section-tag.visible::before { animation: line-draw 0.5s ease-out 0.35s forwards; }
+    .section-tag.visible::after  { animation: line-draw 0.5s ease-out 0.55s forwards; }
+    @keyframes line-draw {
+      from { width: 0; opacity: 0; }
+      to   { width: 50px; opacity: 1; }
+    }
+
+    /* ══════════════════════════════════════
+       FLOATING PARTICLES (hero)
+    ══════════════════════════════════════ */
+    .ptcl {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: ptcl-float linear infinite;
+      z-index: 5;
+    }
+    @keyframes ptcl-float {
+      0%   { opacity: 0;   transform: translateY(0) translateX(0) scale(1); }
+      12%  { opacity: 1; }
+      88%  { opacity: 0.4; }
+      100% { opacity: 0;   transform: translateY(var(--ry,-120px)) translateX(var(--rx,8px)) scale(0.4); }
+    }
+
+    /* ══════════════════════════════════════
+       AMBIENT BREATHING ORBS
+    ══════════════════════════════════════ */
+    .amb-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      pointer-events: none;
+      z-index: 0;
+      animation: orb-breathe var(--dur,9s) ease-in-out var(--dly,0s) infinite;
+    }
+    @keyframes orb-breathe {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33%     { transform: translate(var(--mx,18px),var(--my,-14px)) scale(1.12); }
+      66%     { transform: translate(var(--mx2,-12px),var(--my2,16px)) scale(0.9); }
+    }
+
+    /* ══════════════════════════════════════
+       CARD 3D TILT
+    ══════════════════════════════════════ */
+    .product-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* ══════════════════════════════════════
+       SHIMMER ON NEWSLETTER HEADING
+    ══════════════════════════════════════ */
+    @keyframes shimmer-sweep {
+      0%   { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .shimmer-text {
+      background: linear-gradient(90deg, #2c1600 40%, #c8a882 50%, #f4b942 55%, #c8a882 60%, #2c1600 70%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer-sweep 3.5s linear infinite;
+    }
+
+    /* ══════════════════════════════════════
+       MICRO: icon strip bounce on active
+    ══════════════════════════════════════ */
+    @keyframes icon-bounce {
+      0%,100% { transform: translateY(0); }
+      40%     { transform: translateY(-5px); }
+      70%     { transform: translateY(-2px); }
+    }
+    .icon-btn.active .icon-circle { animation: icon-bounce 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       MOBILE NAV OVERLAY
+  ═══════════════════════════════════════ -->
+  <div id="mobile-nav" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <button id="close-nav" aria-label="Close menu" style="position:absolute;top:20px;right:20px;background:none;border:none;cursor:pointer;color:rgba(245,237,224,0.7);padding:8px;">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+    <a href="#menu"    class="mobile-nav-link" onclick="closeNav()">Shop</a>
+    <a href="#about"   class="mobile-nav-link" onclick="closeNav()">About</a>
+    <a href="#reviews" class="mobile-nav-link" onclick="closeNav()">Reviews</a>
+    <a href="#contact" class="mobile-nav-link" onclick="closeNav()">Contact</a>
+    <a href="#contact" class="btn-dark" style="margin-top:8px; font-size:0.8rem; padding:12px 32px;" onclick="closeNav()">Order Now</a>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       HEADER / HERO
+  ═══════════════════════════════════════ -->
+  <header style="background:#1e0f07; position:relative; overflow:hidden;">
+
+    <!-- NAV -->
+    <nav style="position:relative; z-index:20; border-bottom:1px solid rgba(255,255,255,0.06);">
+      <div class="container" style="height:58px; display:flex; align-items:center; justify-content:space-between; gap:16px;">
+
+        <!-- Logo -->
+        <a href="#" style="font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:#f5ede0; letter-spacing:0.05em; text-decoration:none; flex-shrink:0;">
+          Daniels
+        </a>
+
+        <!-- Desktop links (hidden on mobile) -->
+        <div id="desktop-links" style="display:none; align-items:center; gap:28px; flex:1; justify-content:center;">
+          <a href="#menu"    class="nav-link-desktop">Shop</a>
+          <a href="#about"   class="nav-link-desktop">About</a>
+          <a href="#reviews" class="nav-link-desktop">Reviews</a>
+          <a href="#contact" class="nav-link-desktop">Contact</a>
+        </div>
+
+        <!-- Right side: search + burger (mobile) / login (desktop) -->
+        <div style="display:flex; align-items:center; gap:12px; flex-shrink:0;">
+          <!-- Search -->
+          <button aria-label="Search" style="background:none;border:none;cursor:pointer;padding:6px;color:rgba(245,237,224,0.7);display:flex;align-items:center;transition:color 0.2s;" onmouseover="this.style.color='#f4b942'" onmouseout="this.style.color='rgba(245,237,224,0.7)'">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+          <!-- Login (desktop only) -->
+          <a href="#" id="nav-login" style="display:none; font-size:0.78rem; font-weight:500; color:rgba(245,237,224,0.8); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='#f4b942'" onmouseout="this.style.color='rgba(245,237,224,0.8)'">Login</a>
+          <!-- Hamburger (mobile only) -->
+          <button class="hamburger" id="hamburger-btn" aria-label="Open navigation menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+      </div>
+    </nav>
+
+    <!-- HERO CONTENT -->
+    <div class="container" style="position:relative; z-index:10;">
+      <div class="hero-grid">
+
+        <!-- Left: Text -->
+        <div style="padding: 48px 0 48px; display:flex; flex-direction:column; justify-content:center;">
+          <p class="h-l1" style="font-family:'Playfair Display',serif; font-style:italic; font-size:0.92rem; color:#c8a882; margin-bottom:10px;">Good morning, coffee lover.</p>
+          <h1 class="h-l2" style="font-family:'Playfair Display',serif; font-size:clamp(1.75rem,4.5vw,2.6rem); font-weight:700; color:#f5ede0; line-height:1.18; margin-bottom:14px;">
+            Where every cup tells<br/>a story worth savoring.
+          </h1>
+          <p class="h-l3" style="font-size:0.78rem; color:rgba(245,237,224,0.55); line-height:1.8; max-width:340px; margin-bottom:28px;">
+            At Daniels, great coffee is more than a habit — it's a ritual. Handpicked beans, expert roasts, brewed fresh to order, every single time.
+          </p>
+          <div class="h-l4">
+            <a href="#menu" class="btn-dark">Order Now</a>
+          </div>
+        </div>
+
+        <!-- Right: Image -->
+        <div class="h-img" style="position:relative; min-height:240px; overflow:hidden;">
+          <img
+            src="https://images.unsplash.com/photo-1516743619420-154b70a65fea?w=1200&h=600&fit=crop&crop=center&q=85"
+            alt="Barista pouring latte art"
+            style="width:100%; height:100%; object-fit:cover; display:block; min-height:240px;"
+          />
+          <!-- fade left edge into header bg -->
+          <div style="position:absolute;inset:0;background:linear-gradient(to right,#1e0f07 0%,transparent 35%);pointer-events:none;"></div>
+        </div>
+
+      </div>
+    </div>
+
+  </header>
+
+  <!-- ═══════════════════════════════════════
+       ICON STRIP
+  ═══════════════════════════════════════ -->
+  <section style="background:#faf5ee; padding:24px 0; border-bottom:1px solid #e8d8c4;">
+    <div class="container">
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; max-width:520px; margin:0 auto;">
+
+        <button class="icon-btn" data-card="card-lungo" aria-label="View Espresso — Daniels Lungo">
+          <div class="icon-circle">
+            <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+              <rect x="20" y="18" width="24" height="28" rx="5" fill="#7c4a1e" opacity="0.8"/>
+              <rect x="24" y="22" width="16" height="4" rx="1" fill="#f5ede0" opacity="0.5"/>
+              <path d="M44 27 Q52 27 52 33 Q52 39 44 39" stroke="#7c4a1e" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p style="font-size:0.6rem; font-weight:500; color:#7c4a1e; letter-spacing:0.06em; text-transform:uppercase;">Espresso</p>
+        </button>
+
+        <button class="icon-btn" data-card="card-filter" aria-label="View Pour Over — Daniels House Filter">
+          <div class="icon-circle">
+            <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+              <path d="M18 16 L32 48 L46 16 Z" fill="#7c4a1e" opacity="0.7"/>
+              <ellipse cx="32" cy="52" rx="10" ry="3" fill="#c8a882" opacity="0.4"/>
+              <line x1="24" y1="25" x2="40" y2="25" stroke="#f5ede0" stroke-width="2" opacity="0.5"/>
+            </svg>
+          </div>
+          <p style="font-size:0.6rem; font-weight:500; color:#7c4a1e; letter-spacing:0.06em; text-transform:uppercase;">Pour Over</p>
+        </button>
+
+        <button class="icon-btn" data-card="card-cappuccino" aria-label="View Latte — House Cappuccino">
+          <div class="icon-circle">
+            <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+              <rect x="16" y="20" width="28" height="26" rx="6" fill="#7c4a1e" opacity="0.75"/>
+              <ellipse cx="30" cy="20" rx="14" ry="4" fill="#c8a882" opacity="0.45"/>
+              <path d="M44 28 Q52 28 52 34 Q52 40 44 40" stroke="#7c4a1e" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p style="font-size:0.6rem; font-weight:500; color:#7c4a1e; letter-spacing:0.06em; text-transform:uppercase;">Latte</p>
+        </button>
+
+        <button class="icon-btn" data-card="card-coldbrew" aria-label="View Takeaway — Cold Brew Reserve">
+          <div class="icon-circle">
+            <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+              <path d="M22 18 L42 18 L40 50 L24 50 Z" fill="#7c4a1e" opacity="0.75"/>
+              <rect x="20" y="14" width="24" height="6" rx="2" fill="#c8a882" opacity="0.6"/>
+              <rect x="28" y="14" width="8" height="3" rx="1" fill="#2c1600" opacity="0.4"/>
+            </svg>
+          </div>
+          <p style="font-size:0.6rem; font-weight:500; color:#7c4a1e; letter-spacing:0.06em; text-transform:uppercase;">Takeaway</p>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       OUR SPECIAL COFFEE
+  ═══════════════════════════════════════ -->
+  <section id="menu" style="background:#fff; padding:52px 0; position:relative; overflow:hidden;">
+    <!-- Side bean accents -->
+    <div style="position:absolute;left:-24px;top:50%;transform:translateY(-50%);width:72px;height:108px;background:radial-gradient(ellipse,#7c4a1e 55%,transparent 100%);opacity:0.06;border-radius:50%;pointer-events:none;"></div>
+    <div style="position:absolute;right:-20px;top:30%;width:56px;height:84px;background:radial-gradient(ellipse,#7c4a1e 55%,transparent 100%);opacity:0.06;border-radius:50%;pointer-events:none;"></div>
+
+    <div class="container">
+      <div style="text-align:center; margin-bottom:32px;">
+        <span class="section-tag">Daniels' Signature Brews</span>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card" id="card-lungo">
+          <img src="https://images.unsplash.com/photo-1610889556528-9a770e32642f?w=560&h=360&fit=crop&crop=center&q=85" alt="Daniels Lungo" loading="lazy" />
+          <div class="card-body">
+            <p class="card-name">Daniels Lungo</p>
+            <p class="card-price">Rs. 299</p>
+            <button class="btn-dark" style="width:100%;text-align:center;">Order Now</button>
+          </div>
+        </article>
+        <article class="product-card" id="card-cappuccino">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=560&h=360&fit=crop&crop=center&q=85" alt="House Cappuccino" loading="lazy" />
+          <div class="card-body">
+            <p class="card-name">House Cappuccino</p>
+            <p class="card-price">Rs. 350</p>
+            <button class="btn-dark" style="width:100%;text-align:center;">Order Now</button>
+          </div>
+        </article>
+        <article class="product-card" id="card-coldbrew">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=560&h=360&fit=crop&crop=center&q=85" alt="Cold Brew Reserve" loading="lazy" />
+          <div class="card-body">
+            <p class="card-name">Cold Brew Reserve</p>
+            <p class="card-price">Rs. 149</p>
+            <button class="btn-dark" style="width:100%;text-align:center;">Order Now</button>
+          </div>
+        </article>
+        <article class="product-card" id="card-filter">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=560&h=360&fit=crop&crop=center&q=85" alt="Daniels House Filter" loading="lazy" />
+          <div class="card-body">
+            <p class="card-name">Daniels House Filter</p>
+            <p class="card-price">Rs. 50</p>
+            <button class="btn-dark" style="width:100%;text-align:center;">Order Now</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       OUR SPECIAL DESSERT
+  ═══════════════════════════════════════ -->
+  <section style="background:#faf5ee; padding:52px 0; position:relative; overflow:hidden;">
+    <div style="position:absolute;right:-20px;bottom:20%;width:60px;height:92px;background:radial-gradient(ellipse,#7c4a1e 55%,transparent 100%);opacity:0.06;border-radius:50%;pointer-events:none;"></div>
+
+    <div class="container">
+      <div style="text-align:center; margin-bottom:32px;">
+        <span class="section-tag">Sweet Pairings from Our Kitchen</span>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <img src="https://images.unsplash.com/photo-1515579171902-e0c5f918b32b?w=560&h=360&fit=crop&crop=top&q=85" alt="Churro Bites" loading="lazy" />
+          <div class="card-body">
+            <p class="card-name">Churro Bites</p>
+            <p class="card-price">Rs. 199</p>
+            <button class="btn-dark" style="width:100%;text-align:center;">Order Now</button>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=560&h=360&fit=crop&crop=center&q=85" alt="Dark Chocolate Tiramisu" loading="lazy" />
+          <div class="card-body">
+            <p class="card-name">Dark Choc Tiramisu</p>
+            <p class="card-price">Rs. 249</p>
+            <button class="btn-dark" style="width:100%;text-align:center;">Order Now</button>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="https://images.unsplash.com/photo-1515579171902-e0c5f918b32b?w=560&h=360&fit=crop&crop=bottom&q=85" alt="Classic Churros" loading="lazy" />
+          <div class="card-body">
+            <p class="card-name">Classic Churros</p>
+            <p class="card-price">Rs. 180</p>
+            <button class="btn-dark" style="width:100%;text-align:center;">Order Now</button>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=560&h=360&fit=crop&crop=center&q=85" alt="Coconut Lamington" loading="lazy" />
+          <div class="card-body">
+            <p class="card-name">Coconut Lamington</p>
+            <p class="card-price">Rs. 220</p>
+            <button class="btn-dark" style="width:100%;text-align:center;">Order Now</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       BETANS / SPLIT SECTION
+  ═══════════════════════════════════════ -->
+  <section id="about" style="background:#f5ede0; padding:64px 0;">
+    <div class="container">
+      <div class="betans-grid">
+
+        <!-- Image -->
+        <div style="border-radius:4px; overflow:hidden; min-height:280px;">
+          <img
+            src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=900&h=600&fit=crop&crop=center&q=85"
+            alt="Premium coffee beans"
+            style="width:100%; height:100%; object-fit:cover; display:block; min-height:280px;"
+          />
+        </div>
+
+        <!-- Text -->
+        <div>
+          <h2 style="font-family:'Playfair Display',serif; font-size:clamp(1.4rem,3.5vw,2rem); font-weight:700; color:#2c1600; line-height:1.25; margin-bottom:14px;">
+            Sourced from the world's<br/>finest growing regions.
+          </h2>
+          <p style="font-size:0.8rem; color:#7c4a1e; line-height:1.8; margin-bottom:28px; max-width:420px;">
+            Every bag of Daniels coffee starts with a relationship — with farmers in Ethiopia, Colombia, and Brazil who share our obsession with quality. From cherry to cup, we know exactly where every bean has been.
+          </p>
+          <a href="#menu" class="btn-outline">Explore Our Blends</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       HAPPY CUSTOMERS
+  ═══════════════════════════════════════ -->
+  <section id="reviews" style="background:#fff; padding:60px 0; text-align:center;">
+    <div class="container">
+
+      <div style="margin-bottom:32px;">
+        <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:0.85rem; color:#c8a882; margin-bottom:4px;">Hear it from our guests</p>
+        <span class="section-tag">The Daniels Community</span>
+      </div>
+
+      <!-- Slider -->
+      <div class="slider-wrapper" id="reviews-slider" style="max-width:520px; margin:0 auto;">
+        <button class="slider-arrow prev" id="slider-prev" aria-label="Previous review">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="slider-arrow next" id="slider-next" aria-label="Next review">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+        <div class="slider-track" id="slider-track">
+
+          <div class="slide">
+            <div class="review-card" style="text-align:left;">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <div class="reviewer-avatar"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=88&h=88&fit=crop&crop=face&q=80" alt="Marcus J."/></div>
+                <div>
+                  <p style="font-size:0.82rem;font-weight:600;color:#2c1600;">Marcus J.</p>
+                  <div class="stars">★★★★★</div>
+                </div>
+              </div>
+              <p class="review-text">"I've tried coffee shops all over the city and nothing comes close to Daniels. Their Cold Brew Reserve alone is worth the trip — smooth, rich, and it keeps me going all afternoon."</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="review-card" style="text-align:left;">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <div class="reviewer-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=88&h=88&fit=crop&crop=face&q=80" alt="Priya Mehta"/></div>
+                <div>
+                  <p style="font-size:0.82rem;font-weight:600;color:#2c1600;">Priya Mehta</p>
+                  <div class="stars">★★★★★</div>
+                </div>
+              </div>
+              <p class="review-text">"Daniels has become my office-away-from-office. The WiFi is fast, the playlist is perfect, and the Dark Choc Tiramisu is criminally good. I'm here four days a week and counting."</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="review-card" style="text-align:left;">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <div class="reviewer-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=88&h=88&fit=crop&crop=face&q=80" alt="Tom Richards"/></div>
+                <div>
+                  <p style="font-size:0.82rem;font-weight:600;color:#2c1600;">Tom Richards</p>
+                  <div class="stars" style="color:#f4b942;">★★★★<span style="color:#d4b896;">★</span></div>
+                </div>
+              </div>
+              <p class="review-text">"The staff at Daniels remember your name and your order by the third visit. That's rare. Combined with genuinely exceptional coffee — it's a place that actually cares about you."</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Dots -->
+      <div style="display:flex;justify-content:center;gap:8px;margin-top:24px;" id="slider-dots">
+        <button class="dot active" aria-label="Review 1" data-index="0"></button>
+        <button class="dot" aria-label="Review 2" data-index="1"></button>
+        <button class="dot" aria-label="Review 3" data-index="2"></button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       NEWSLETTER
+  ═══════════════════════════════════════ -->
+  <section id="contact" style="background:#f5ede0; padding:60px 0; text-align:center;">
+    <div class="container">
+      <h2 class="shimmer-text" style="font-family:'Playfair Display',serif; font-size:clamp(1.15rem,3vw,1.55rem); font-weight:700; margin-bottom:6px;">
+        Be the first to know — and get 15% off.
+      </h2>
+      <p style="font-size:0.76rem; color:#7c4a1e; margin-bottom:24px;">New seasonal blends, exclusive offers, and Daniels stories delivered straight to your inbox.</p>
+      <form style="display:flex; max-width:420px; margin:0 auto;" onsubmit="return false;">
+        <input type="email" class="nl-input" placeholder="Enter your email address" aria-label="Email address" />
+        <button type="submit" class="btn-dark" style="border-radius:0; flex-shrink:0; padding:12px 20px; font-size:0.7rem; letter-spacing:0.09em;">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer style="background:#1e0f07; padding:52px 0 28px;">
+    <div class="container">
+
+      <div class="footer-grid" style="margin-bottom:36px; padding-bottom:32px; border-bottom:1px solid rgba(245,237,224,0.07);">
+
+        <!-- Logo + tagline -->
+        <div>
+          <p style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#f5ede0;letter-spacing:0.05em;margin-bottom:8px;">Daniels</p>
+          <p style="font-size:0.68rem;color:rgba(245,237,224,0.4);line-height:1.75;max-width:200px;">Daniels Coffee House — where every cup is brewed with intention, and every guest is welcomed like a regular.</p>
+        </div>
+
+        <!-- Privacy -->
+        <div>
+          <p style="font-size:0.62rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#f5ede0;margin-bottom:12px;">Privacy</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+            <li><a href="#" style="font-size:0.67rem;color:rgba(245,237,224,0.45);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#c8a882'" onmouseout="this.style.color='rgba(245,237,224,0.45)'">Privacy Policy</a></li>
+            <li><a href="#" style="font-size:0.67rem;color:rgba(245,237,224,0.45);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#c8a882'" onmouseout="this.style.color='rgba(245,237,224,0.45)'">Terms of Use</a></li>
+            <li><a href="#" style="font-size:0.67rem;color:rgba(245,237,224,0.45);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#c8a882'" onmouseout="this.style.color='rgba(245,237,224,0.45)'">Cookie Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <p style="font-size:0.62rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#f5ede0;margin-bottom:12px;">Services</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+            <li><a href="#" style="font-size:0.67rem;color:rgba(245,237,224,0.45);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#c8a882'" onmouseout="this.style.color='rgba(245,237,224,0.45)'">Delivery</a></li>
+            <li><a href="#" style="font-size:0.67rem;color:rgba(245,237,224,0.45);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#c8a882'" onmouseout="this.style.color='rgba(245,237,224,0.45)'">Catering</a></li>
+            <li><a href="#" style="font-size:0.67rem;color:rgba(245,237,224,0.45);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#c8a882'" onmouseout="this.style.color='rgba(245,237,224,0.45)'">Gift Cards</a></li>
+          </ul>
+        </div>
+
+        <!-- About Us -->
+        <div>
+          <p style="font-size:0.62rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#f5ede0;margin-bottom:12px;">About Us</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+            <li><a href="#" style="font-size:0.67rem;color:rgba(245,237,224,0.45);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#c8a882'" onmouseout="this.style.color='rgba(245,237,224,0.45)'">Our Story</a></li>
+            <li><a href="#" style="font-size:0.67rem;color:rgba(245,237,224,0.45);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#c8a882'" onmouseout="this.style.color='rgba(245,237,224,0.45)'">Team</a></li>
+            <li><a href="#" style="font-size:0.67rem;color:rgba(245,237,224,0.45);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#c8a882'" onmouseout="this.style.color='rgba(245,237,224,0.45)'">Careers</a></li>
+          </ul>
+        </div>
+
+        <!-- Information -->
+        <div>
+          <p style="font-size:0.62rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#f5ede0;margin-bottom:12px;">Information</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+            <li><a href="#" style="font-size:0.67rem;color:rgba(245,237,224,0.45);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#c8a882'" onmouseout="this.style.color='rgba(245,237,224,0.45)'">FAQ</a></li>
+            <li><a href="#" style="font-size:0.67rem;color:rgba(245,237,224,0.45);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#c8a882'" onmouseout="this.style.color='rgba(245,237,224,0.45)'">Shipping</a></li>
+            <li><a href="#" style="font-size:0.67rem;color:rgba(245,237,224,0.45);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#c8a882'" onmouseout="this.style.color='rgba(245,237,224,0.45)'">Returns</a></li>
+          </ul>
+        </div>
+
+        <!-- Social Media -->
+        <div>
+          <p style="font-size:0.62rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#f5ede0;margin-bottom:12px;">Social Media</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="#" aria-label="Facebook" style="width:32px;height:32px;border:1px solid rgba(245,237,224,0.18);border-radius:4px;display:flex;align-items:center;justify-content:center;color:rgba(245,237,224,0.55);text-decoration:none;transition:border-color 0.2s,color 0.2s;" onmouseover="this.style.borderColor='#c8a882';this.style.color='#c8a882'" onmouseout="this.style.borderColor='rgba(245,237,224,0.18)';this.style.color='rgba(245,237,224,0.55)'">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" aria-label="Twitter" style="width:32px;height:32px;border:1px solid rgba(245,237,224,0.18);border-radius:4px;display:flex;align-items:center;justify-content:center;color:rgba(245,237,224,0.55);text-decoration:none;transition:border-color 0.2s,color 0.2s;" onmouseover="this.style.borderColor='#c8a882';this.style.color='#c8a882'" onmouseout="this.style.borderColor='rgba(245,237,224,0.18)';this.style.color='rgba(245,237,224,0.55)'">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+            </a>
+            <a href="#" aria-label="Instagram" style="width:32px;height:32px;border:1px solid rgba(245,237,224,0.18);border-radius:4px;display:flex;align-items:center;justify-content:center;color:rgba(245,237,224,0.55);text-decoration:none;transition:border-color 0.2s,color 0.2s;" onmouseover="this.style.borderColor='#c8a882';this.style.color='#c8a882'" onmouseout="this.style.borderColor='rgba(245,237,224,0.18)';this.style.color='rgba(245,237,224,0.55)'">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <p style="font-size:0.62rem;color:rgba(245,237,224,0.22);">© 2024 Daniels Coffee House. All rights reserved.</p>
+        <p style="font-size:0.62rem;color:rgba(245,237,224,0.22);">Brewed with intention, served with care.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    // ── Desktop nav show/hide ──
+    const desktopLinks = document.getElementById('desktop-links');
+    const navLogin     = document.getElementById('nav-login');
+    const hamburger    = document.getElementById('hamburger-btn');
+
+    function applyNavState() {
+      const isDesktop = window.innerWidth >= 768;
+      desktopLinks.style.display = isDesktop ? 'flex' : 'none';
+      navLogin.style.display     = isDesktop ? 'inline' : 'none';
+      hamburger.style.display    = isDesktop ? 'none' : 'flex';
+    }
+    applyNavState();
+    window.addEventListener('resize', applyNavState);
+
+    // ── Mobile nav open/close ──
+    const mobileNav = document.getElementById('mobile-nav');
+
+    function openNav() {
+      mobileNav.classList.add('open');
+      hamburger.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeNav() {
+      mobileNav.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', () => {
+      mobileNav.classList.contains('open') ? closeNav() : openNav();
+    });
+    document.getElementById('close-nav').addEventListener('click', closeNav);
+
+    // Close on Escape
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
+
+    // ══════════════════════════════════════
+    // ICON STRIP → filter menu cards
+    // ══════════════════════════════════════
+    const iconBtns  = document.querySelectorAll('.icon-btn');
+    const coffeeCards = document.querySelectorAll('#menu .product-card');
+    let activeIcon  = null;
+
+    function clearFilter() {
+      coffeeCards.forEach(c => { c.classList.remove('card-dimmed', 'card-featured'); });
+      iconBtns.forEach(b => b.classList.remove('active'));
+      activeIcon = null;
+    }
+
+    iconBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cardId = btn.dataset.card;
+        const target = document.getElementById(cardId);
+        if (!target) return;
+
+        // Toggle off if clicking the same icon again
+        if (activeIcon === btn) {
+          clearFilter();
+          return;
+        }
+
+        activeIcon = btn;
+
+        // Update icon active states
+        iconBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Dim all cards, then feature the matched one
+        coffeeCards.forEach(c => {
+          c.classList.remove('card-featured');
+          c.classList.add('card-dimmed');
+        });
+        target.classList.remove('card-dimmed');
+        target.classList.add('card-featured');
+
+        // Scroll to menu section
+        document.getElementById('menu').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // ══════════════════════════════════════
+    // REVIEWS SLIDER
+    // ══════════════════════════════════════
+    const track  = document.getElementById('slider-track');
+    const dots   = document.querySelectorAll('#slider-dots .dot');
+    const prev   = document.getElementById('slider-prev');
+    const next   = document.getElementById('slider-next');
+    const total  = dots.length;
+    let current  = 0;
+    let autoTimer;
+
+    function goTo(index) {
+      current = (index + total) % total;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    function startAuto() {
+      clearInterval(autoTimer);
+      autoTimer = setInterval(() => goTo(current + 1), 5000);
+    }
+
+    prev.addEventListener('click', () => { goTo(current - 1); startAuto(); });
+    next.addEventListener('click', () => { goTo(current + 1); startAuto(); });
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => { goTo(+dot.dataset.index); startAuto(); });
+    });
+
+    // Pause on hover
+    document.getElementById('reviews-slider').addEventListener('mouseenter', () => clearInterval(autoTimer));
+    document.getElementById('reviews-slider').addEventListener('mouseleave', startAuto);
+
+    startAuto();
+
+    // ══════════════════════════════════════
+    // SCROLL REVEAL — tag elements, observe
+    // ══════════════════════════════════════
+    (function initReveal() {
+      // Section tags
+      document.querySelectorAll('.section-tag').forEach(el => el.classList.add('reveal'));
+
+      // Product cards — staggered scale reveal
+      document.querySelectorAll('.product-card').forEach((el, i) => {
+        el.classList.add('reveal', 'from-scale');
+        el.style.setProperty('--d', `${i * 85}ms`);
+      });
+
+      // Betans split — image from left, text from right
+      const betKids = document.querySelectorAll('.betans-grid > div');
+      if (betKids[0]) betKids[0].classList.add('reveal', 'from-left');
+      if (betKids[1]) betKids[1].classList.add('reveal', 'from-right');
+
+      // Reviews slider wrapper
+      const sliderWrap = document.getElementById('reviews-slider');
+      if (sliderWrap) sliderWrap.classList.add('reveal');
+
+      // Newsletter heading, sub-text, form
+      document.querySelectorAll('#contact h2, #contact > .container > p, #contact form').forEach((el, i) => {
+        el.classList.add('reveal');
+        el.style.setProperty('--d', `${i * 110}ms`);
+      });
+
+      // Betans h2 and body text
+      document.querySelectorAll('#about h2, #about p, #about a').forEach((el, i) => {
+        el.classList.add('reveal');
+        el.style.setProperty('--d', `${i * 90}ms`);
+      });
+
+      // Single IntersectionObserver for all .reveal elements
+      const revObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+    })();
+
+    // ══════════════════════════════════════
+    // FLOATING PARTICLES — hero header
+    // ══════════════════════════════════════
+    (function spawnParticles() {
+      const header = document.querySelector('header');
+      if (!header) return;
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('div');
+        p.className = 'ptcl';
+        const sz  = Math.random() * 3.5 + 1.2;
+        const dur = Math.random() * 9 + 6;
+        const dly = Math.random() * 12;
+        const rx  = (Math.random() - 0.5) * 52;
+        const ry  = -(Math.random() * 110 + 55);
+        p.style.cssText = `
+          width:${sz}px; height:${sz}px;
+          background:rgba(200,168,130,${(Math.random()*0.28+0.18).toFixed(2)});
+          left:${(Math.random()*90+5).toFixed(1)}%;
+          bottom:${(Math.random()*38+4).toFixed(1)}%;
+          --ry:${ry}px; --rx:${rx}px;
+          animation-duration:${dur.toFixed(1)}s;
+          animation-delay:${dly.toFixed(1)}s;
+        `;
+        header.appendChild(p);
+      }
+    })();
+
+    // ══════════════════════════════════════
+    // AMBIENT ORBS — breathing background blobs
+    // ══════════════════════════════════════
+    (function addOrbs() {
+      const defs = [
+        { sel:'header',  bg:'rgba(200,168,130,0.09)', sz:340, t:'8%',   l:'2%',   dur:11, dly:0,   mx:22,  my:-16, mx2:-14, my2:20  },
+        { sel:'header',  bg:'rgba(180,100,40,0.07)',  sz:270, t:'40%',  r:'5%',   dur:14, dly:2.5, mx:-20, my:12,  mx2:15,  my2:-10 },
+        { sel:'#menu',   bg:'rgba(200,168,130,0.07)', sz:300, b:'0',    l:'-30px',dur:10, dly:1,   mx:18,  my:-12, mx2:-10, my2:14  },
+        { sel:'#menu',   bg:'rgba(124,74,30,0.05)',   sz:220, t:'0',    r:'-20px',dur:12, dly:3,   mx:-15, my:10,  mx2:12,  my2:-14 },
+        { sel:'#about',  bg:'rgba(200,168,130,0.10)', sz:310, t:'15%',  r:'-40px',dur:13, dly:0.5, mx:-18, my:-12, mx2:14,  my2:16  },
+        { sel:'#reviews',bg:'rgba(200,168,130,0.07)', sz:280, b:'0',    l:'-20px',dur:9,  dly:2,   mx:16,  my:-10, mx2:-10, my2:14  },
+      ];
+      defs.forEach(d => {
+        const parent = document.querySelector(d.sel);
+        if (!parent) return;
+        if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+        const el = document.createElement('div');
+        el.className = 'amb-orb';
+        el.style.cssText = `
+          width:${d.sz}px; height:${d.sz}px; background:${d.bg};
+          ${d.t ? 'top:'+d.t+';' : ''}${d.b ? 'bottom:'+d.b+';' : ''}
+          ${d.l ? 'left:'+d.l+';' : ''}${d.r ? 'right:'+d.r+';' : ''}
+          --dur:${d.dur}s; --dly:${d.dly}s;
+          --mx:${d.mx}px;  --my:${d.my}px;
+          --mx2:${d.mx2}px;--my2:${d.my2}px;
+        `;
+        parent.appendChild(el);
+      });
+    })();
+
+    // ══════════════════════════════════════
+    // HERO PARALLAX — hero image on scroll
+    // ══════════════════════════════════════
+    const heroImg = document.querySelector('header .hero-grid .h-img img');
+    if (heroImg) {
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        heroImg.style.transform = `translateY(${(y * 0.14).toFixed(1)}px)`;
+      }, { passive: true });
+    }
+
+    // ══════════════════════════════════════
+    // CARD 3D TILT — product cards on hover
+    // ══════════════════════════════════════
+    document.querySelectorAll('.product-card').forEach(card => {
+      let tiltActive = false;
+      card.addEventListener('mouseenter', () => { tiltActive = true; });
+      card.addEventListener('mousemove', e => {
+        if (!tiltActive || card.classList.contains('card-dimmed')) return;
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width  - 0.5;
+        const y = (e.clientY - r.top)  / r.height - 0.5;
+        const base = card.classList.contains('card-featured') ? ' translateY(-4px)' : '';
+        card.style.transform = `perspective(480px) rotateY(${(x*7).toFixed(1)}deg) rotateX(${(-y*7).toFixed(1)}deg) translateY(-4px)${base}`;
+      });
+      card.addEventListener('mouseleave', () => {
+        tiltActive = false;
+        if (card.classList.contains('card-dimmed')) return;
+        card.style.transform = card.classList.contains('card-featured') ? 'translateY(-4px)' : '';
+      });
+    });
+  </script>
+
+</body>
+</html>
